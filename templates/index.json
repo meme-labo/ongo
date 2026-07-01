@@ -1,0 +1,10 @@
+{
+  "sections": {
+    "ongo-homepage": {
+      "type": "ongo-homepage",
+      "disabled": false,
+      "settings": {}
+    }
+  },
+  "order": ["ongo-homepage"]
+}

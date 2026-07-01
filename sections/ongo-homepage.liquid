@@ -1,0 +1,599 @@
+{% comment %}
+  ONGO Homepage — Direction artistique Altitude
+  Section autonome · assets chargés via layout/theme.liquid
+{% endcomment %}
+
+<div class="ongo-page">
+
+  {%- comment -%}═══ NAV ═══{%- endcomment -%}
+  <nav class="ongo-nav" role="navigation" aria-label="Navigation principale">
+    <a href="{{ routes.root_url }}" class="ongo-nav__logo" aria-label="{{ shop.name }}">
+      {{ section.settings.brand_name }}
+    </a>
+
+    <ul class="ongo-nav__links" aria-label="Liens principaux">
+      <li><a href="#le-rituel">{{ section.settings.nav_1 }}</a></li>
+      <li><a href="#configs">{{ section.settings.nav_2 }}</a></li>
+      <li><a href="#galerie">{{ section.settings.nav_3 }}</a></li>
+      <li><a href="#specs">{{ section.settings.nav_4 }}</a></li>
+    </ul>
+
+    <a href="#inscription" class="ongo-btn-primary ongo-nav__cta">
+      {{ section.settings.nav_cta }}
+    </a>
+
+    <button
+      class="ongo-nav__hamburger"
+      aria-label="Ouvrir le menu"
+      aria-expanded="false"
+      aria-controls="ongo-mobile-menu"
+    >
+      <span></span><span></span><span></span>
+    </button>
+
+    <div id="ongo-mobile-menu" class="ongo-nav__mobile-menu" role="menu">
+      <a href="#le-rituel" role="menuitem">{{ section.settings.nav_1 }}</a>
+      <a href="#configs"   role="menuitem">{{ section.settings.nav_2 }}</a>
+      <a href="#galerie"   role="menuitem">{{ section.settings.nav_3 }}</a>
+      <a href="#specs"     role="menuitem">{{ section.settings.nav_4 }}</a>
+      <a href="#inscription" class="ongo-btn-primary" style="margin-top:8px" role="menuitem">
+        {{ section.settings.nav_cta }}
+      </a>
+    </div>
+  </nav>
+
+  {%- comment -%}═══ HERO ═══{%- endcomment -%}
+  <section class="ongo-hero" aria-labelledby="ongo-hero-title">
+    <div class="ongo-hero__bg" aria-hidden="true">
+      {%- if section.settings.hero_image != blank -%}
+        {{
+          section.settings.hero_image
+          | image_url: width: 1920
+          | image_tag:
+            loading: 'eager',
+            fetchpriority: 'high',
+            width: 1920,
+            height: 1080,
+            alt: section.settings.hero_image.alt | default: 'Panorama montagneux'
+        }}
+      {%- else -%}
+        <img
+          src="{{ section.settings.hero_image_url }}"
+          alt="Panorama montagneux dans la brume"
+          width="1920" height="1080"
+          loading="eager" fetchpriority="high"
+        >
+      {%- endif -%}
+    </div>
+
+    <div class="ongo-hero__overlay" aria-hidden="true"></div>
+    <div class="ongo-hero__stripe" aria-hidden="true"></div>
+
+    <div class="ongo-hero__content">
+      <div class="ongo-hero__eyebrow" aria-hidden="true">
+        <span class="ongo-hero__eyebrow-line"></span>
+        <span class="ongo-hero__eyebrow-text">{{ section.settings.hero_eyebrow }}</span>
+      </div>
+
+      <h1 class="ongo-hero__title" id="ongo-hero-title">
+        <span class="ongo-hero__title-shiny">{{ section.settings.hero_title_shiny }}</span>
+      </h1>
+
+      <p class="ongo-hero__sub">{{ section.settings.hero_subtitle }}</p>
+
+      <div class="ongo-hero__ctas">
+        <a href="{{ section.settings.hero_cta_1_url | default: '#configs' }}" class="ongo-btn-primary">
+          {{ section.settings.hero_cta_1 }}
+        </a>
+        <a href="{{ section.settings.hero_cta_2_url | default: '#specs' }}" class="ongo-btn-ghost">
+          {{ section.settings.hero_cta_2 }}
+        </a>
+      </div>
+    </div>
+
+    <div class="ongo-hero__scroll" aria-hidden="true">
+      <span class="ongo-hero__scroll-line"></span>
+      <span class="ongo-hero__scroll-text">Scroll</span>
+    </div>
+  </section>
+
+  {%- comment -%}═══ RITUAL ═══{%- endcomment -%}
+  <section id="le-rituel" class="ongo-ritual" aria-labelledby="ritual-title">
+    <div class="ongo-ritual__accent" aria-hidden="true"></div>
+    <div class="ongo-ritual__inner">
+
+      <div class="ongo-ritual__text-block ongo-reveal">
+        <span class="ongo-section-eyebrow">{{ section.settings.ritual_eyebrow }}</span>
+        <h2 class="ongo-section-title" id="ritual-title">
+          {%- assign ritual_lines = section.settings.ritual_title | split: "\n" -%}
+          {%- for line in ritual_lines -%}
+            {%- if forloop.last -%}
+              <span class="title-ghost">{{ line }}</span>
+            {%- else -%}
+              {{ line }}<br>
+            {%- endif -%}
+          {%- endfor -%}
+        </h2>
+        <p class="ongo-ritual__intro">{{ section.settings.ritual_intro }}</p>
+      </div>
+
+      <div class="ongo-pillars">
+        {%- assign pillar_index = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'pillar' -%}
+            {%- assign pillar_index = pillar_index | plus: 1 -%}
+            <div
+              class="ongo-pillar ongo-reveal ongo-reveal-delay-{{ pillar_index }}"
+              {{ block.shopify_attributes }}
+            >
+              <span class="ongo-pillar__icon" aria-hidden="true">{{ block.settings.icon }}</span>
+              <h3 class="ongo-pillar__title">{{ block.settings.title }}</h3>
+              <p class="ongo-pillar__desc">{{ block.settings.description }}</p>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+    </div>
+  </section>
+
+  {%- comment -%}═══ CONFIGS ═══{%- endcomment -%}
+  <section id="configs" class="ongo-configs" aria-labelledby="configs-title">
+    <div class="ongo-configs__header ongo-reveal">
+      <span class="ongo-section-eyebrow">{{ section.settings.configs_eyebrow }}</span>
+      <h2 class="ongo-section-title" id="configs-title">
+        {%- assign config_lines = section.settings.configs_title | split: "\n" -%}
+        {%- for line in config_lines -%}
+          {%- if forloop.last -%}
+            <span class="title-ghost">{{ line }}</span>
+          {%- else -%}
+            {{ line }}<br>
+          {%- endif -%}
+        {%- endfor -%}
+      </h2>
+    </div>
+
+    <div class="ongo-configs__grid">
+      {%- assign card_index = 0 -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'config_card' -%}
+          {%- assign card_index = card_index | plus: 1 -%}
+          <article
+            class="ongo-config-card ongo-reveal ongo-reveal-delay-{{ card_index }}"
+            {{ block.shopify_attributes }}
+          >
+            <div class="ongo-config-card__img-wrap">
+              {%- if block.settings.image != blank -%}
+                {{
+                  block.settings.image
+                  | image_url: width: 800
+                  | image_tag:
+                    loading: 'lazy',
+                    width: 800, height: 600,
+                    alt: block.settings.image.alt | default: block.settings.name
+                }}
+              {%- else -%}
+                <img
+                  src="{{ block.settings.image_url }}"
+                  alt="{{ block.settings.name }}"
+                  width="800" height="600"
+                  loading="lazy"
+                >
+              {%- endif -%}
+              <span class="ongo-config-card__num" aria-hidden="true">{{ block.settings.number }}</span>
+              <div class="ongo-config-card__stripe" aria-hidden="true"></div>
+            </div>
+
+            <div class="ongo-config-card__body">
+              <h3 class="ongo-config-card__name">{{ block.settings.name }}</h3>
+              <p class="ongo-config-card__tagline">{{ block.settings.tagline }}</p>
+              <p class="ongo-config-card__desc">{{ block.settings.description }}</p>
+              <div class="ongo-config-card__tags">
+                {%- assign tags = block.settings.tags | split: ',' -%}
+                {%- for tag in tags -%}
+                  <span class="ongo-config-card__tag">{{ tag | strip }}</span>
+                {%- endfor -%}
+              </div>
+              {%- if block.settings.link_url != blank -%}
+                <a href="{{ block.settings.link_url }}" class="ongo-config-card__link">
+                  {{ block.settings.link_label | default: 'En savoir plus' }} →
+                </a>
+              {%- else -%}
+                <a href="#inscription" class="ongo-config-card__link">
+                  {{ block.settings.link_label | default: 'En savoir plus' }} →
+                </a>
+              {%- endif -%}
+            </div>
+          </article>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </section>
+
+  {%- comment -%}═══ GALLERY ═══{%- endcomment -%}
+  <section id="galerie" class="ongo-gallery" aria-labelledby="gallery-title">
+    <div class="ongo-gallery__header ongo-reveal">
+      <span class="ongo-section-eyebrow">{{ section.settings.gallery_eyebrow }}</span>
+      <h2 class="ongo-section-title" id="gallery-title">
+        {%- assign gallery_lines = section.settings.gallery_title | split: "\n" -%}
+        {%- for line in gallery_lines -%}
+          {%- if forloop.last -%}
+            <span class="title-ghost">{{ line }}</span>
+          {%- else -%}
+            {{ line }}<br>
+          {%- endif -%}
+        {%- endfor -%}
+      </h2>
+    </div>
+
+    <div class="ongo-gallery__grid" role="list">
+      {%- assign gallery_index = 0 -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'gallery_image' -%}
+          {%- assign gallery_index = gallery_index | plus: 1 -%}
+          <div
+            class="ongo-gallery__item ongo-reveal{% if forloop.first %} ongo-gallery__item--tall{% endif %}"
+            role="listitem"
+            {{ block.shopify_attributes }}
+          >
+            {%- if block.settings.image != blank -%}
+              {{
+                block.settings.image
+                | image_url: width: 1200
+                | image_tag:
+                  loading: 'lazy',
+                  width: 1200, height: 900,
+                  alt: block.settings.image.alt | default: block.settings.caption
+              }}
+            {%- else -%}
+              <img
+                src="{{ block.settings.image_url }}"
+                alt="{{ block.settings.caption | default: '' }}"
+                width="1200" height="900"
+                loading="lazy"
+              >
+            {%- endif -%}
+            {%- if block.settings.caption != blank -%}
+              <span class="ongo-gallery__caption">{{ block.settings.caption }}</span>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </section>
+
+  {%- comment -%}═══ SPECS ═══{%- endcomment -%}
+  <section id="specs" class="ongo-specs" aria-labelledby="specs-title">
+    <div class="ongo-specs__inner">
+      <div class="ongo-specs__header ongo-reveal">
+        <span class="ongo-section-eyebrow">{{ section.settings.specs_eyebrow }}</span>
+        <h2 class="ongo-section-title" id="specs-title">
+          {%- assign specs_lines = section.settings.specs_title | split: "\n" -%}
+          {%- for line in specs_lines -%}
+            {%- if forloop.last -%}
+              <span class="title-ghost">{{ line }}</span>
+            {%- else -%}
+              {{ line }}<br>
+            {%- endif -%}
+          {%- endfor -%}
+        </h2>
+      </div>
+
+      <div class="ongo-stats">
+        {%- assign stat_index = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'stat' -%}
+            {%- assign stat_index = stat_index | plus: 1 -%}
+            <div
+              class="ongo-stat ongo-reveal ongo-reveal-delay-{{ stat_index }}"
+              {{ block.shopify_attributes }}
+            >
+              <span class="ongo-stat__value">
+                {{ block.settings.value -}}
+                {%- if block.settings.unit != blank -%}
+                  <span class="ongo-stat__unit">{{ block.settings.unit }}</span>
+                {%- endif -%}
+              </span>
+              <span class="ongo-stat__label">{{ block.settings.label }}</span>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      <div class="ongo-features ongo-reveal">
+        {%- assign features = section.settings.features_list | split: "\n" -%}
+        {%- for feat in features -%}
+          {%- assign feat_clean = feat | strip -%}
+          {%- if feat_clean != blank -%}
+            <div class="ongo-feature">
+              <span class="ongo-feature__dot" aria-hidden="true"></span>
+              <span class="ongo-feature__text">{{ feat_clean }}</span>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%}═══ CTA / INSCRIPTION ═══{%- endcomment -%}
+  <section id="inscription" class="ongo-cta" aria-labelledby="cta-title">
+    <div class="ongo-cta__bg" aria-hidden="true">
+      {%- if section.settings.cta_image != blank -%}
+        {{
+          section.settings.cta_image
+          | image_url: width: 1920
+          | image_tag: loading: 'lazy', width: 1920, height: 1080, alt: ''
+        }}
+      {%- else -%}
+        <img
+          src="{{ section.settings.cta_image_url }}"
+          alt="" width="1920" height="1080"
+          loading="lazy"
+        >
+      {%- endif -%}
+      <div class="ongo-cta__overlay"></div>
+      <div class="ongo-cta__stripe-top"></div>
+    </div>
+
+    <div class="ongo-cta__inner">
+      <span class="ongo-section-eyebrow ongo-reveal">{{ section.settings.cta_eyebrow }}</span>
+
+      <h2 class="ongo-cta__title ongo-reveal" id="cta-title">
+        {%- assign cta_lines = section.settings.cta_title | split: "\n" -%}
+        {%- for line in cta_lines -%}
+          {%- if forloop.last -%}
+            <span class="cta-accent">{{ line }}</span>
+          {%- else -%}
+            {{ line }}<br>
+          {%- endif -%}
+        {%- endfor -%}
+      </h2>
+
+      <p class="ongo-cta__desc ongo-reveal">{{ section.settings.cta_desc }}</p>
+
+      {%- comment -%}
+        Formulaire newsletter natif Shopify (stocké dans Customers > Email subscribers).
+        Pour Klaviyo : remplace action par "https://manage.kmail-lists.com/subscriptions/subscribe"
+        et ajoute les champs Klaviyo g, $fields, email.
+      {%- endcomment -%}
+      <form
+        class="ongo-form ongo-reveal"
+        method="post"
+        action="/contact#contact_form"
+        accept-charset="UTF-8"
+        novalidate
+      >
+        <input type="hidden" name="form_type" value="customer">
+        <input type="hidden" name="utf8" value="✓">
+        <input type="hidden" name="contact[tags]" value="newsletter,ongo-landing">
+
+        <input
+          class="ongo-form__input"
+          type="email"
+          name="contact[email]"
+          placeholder="{{ section.settings.form_placeholder }}"
+          aria-label="Adresse e-mail"
+          autocomplete="email"
+          required
+        >
+        <button type="submit" class="ongo-form__submit">
+          {{ section.settings.form_cta }}
+        </button>
+      </form>
+
+      <p class="ongo-form__error" aria-live="polite" role="alert">
+        {{ section.settings.form_error }}
+      </p>
+      <div class="ongo-form__success" role="status" aria-live="polite">
+        {{ section.settings.form_success }}
+      </div>
+
+      <div class="ongo-cta__reassurance ongo-reveal">
+        {%- if section.settings.reassurance_1 != blank -%}
+          <span>✓ {{ section.settings.reassurance_1 }}</span>
+        {%- endif -%}
+        {%- if section.settings.reassurance_2 != blank -%}
+          <span>✓ {{ section.settings.reassurance_2 }}</span>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%}═══ FOOTER ═══{%- endcomment -%}
+  <footer class="ongo-footer" role="contentinfo">
+    <div class="ongo-footer__top">
+      <div>
+        <span class="ongo-footer__brand-name">{{ section.settings.brand_name }}</span>
+        <span class="ongo-footer__brand-sub">{{ section.settings.footer_tagline }}</span>
+      </div>
+
+      <ul class="ongo-footer__links">
+        {%- if section.settings.footer_link_1_label != blank -%}
+          <li>
+            <a href="{{ section.settings.footer_link_1_url | default: '#' }}">
+              {{ section.settings.footer_link_1_label }}
+            </a>
+          </li>
+        {%- endif -%}
+        {%- if section.settings.footer_link_2_label != blank -%}
+          <li>
+            <a href="{{ section.settings.footer_link_2_url | default: '#' }}">
+              {{ section.settings.footer_link_2_label }}
+            </a>
+          </li>
+        {%- endif -%}
+        {%- if section.settings.footer_link_3_label != blank -%}
+          <li>
+            <a href="{{ section.settings.footer_link_3_url | default: '#' }}">
+              {{ section.settings.footer_link_3_label }}
+            </a>
+          </li>
+        {%- endif -%}
+        {%- if section.settings.footer_link_4_label != blank -%}
+          <li>
+            <a href="{{ section.settings.footer_link_4_url | default: '#' }}">
+              {{ section.settings.footer_link_4_label }}
+            </a>
+          </li>
+        {%- endif -%}
+      </ul>
+
+      <div class="ongo-footer__copy">
+        &copy; {{ 'now' | date: '%Y' }} {{ section.settings.brand_name }} &middot; Tous droits réservés
+      </div>
+    </div>
+
+    <div class="ongo-footer__bottom">
+      <div class="ongo-footer__bottom-line" aria-hidden="true"></div>
+      <span class="ongo-footer__bottom-text">{{ section.settings.footer_made_in }}</span>
+    </div>
+  </footer>
+
+</div>
+
+{% schema %}
+{
+  "name": "ONGO Homepage",
+  "tag": "div",
+  "settings": [
+    { "type": "header", "content": "Marque" },
+    { "type": "text", "id": "brand_name", "label": "Nom de la marque", "default": "ONGO" },
+
+    { "type": "header", "content": "Navigation" },
+    { "type": "text", "id": "nav_1",   "label": "Lien 1",  "default": "Le rituel" },
+    { "type": "text", "id": "nav_2",   "label": "Lien 2",  "default": "Configs" },
+    { "type": "text", "id": "nav_3",   "label": "Lien 3",  "default": "Galerie" },
+    { "type": "text", "id": "nav_4",   "label": "Lien 4",  "default": "Specs" },
+    { "type": "text", "id": "nav_cta", "label": "CTA nav", "default": "Pré-commander" },
+
+    { "type": "header", "content": "Hero" },
+    { "type": "image_picker", "id": "hero_image", "label": "Image hero (médiathèque Shopify)" },
+    { "type": "url",  "id": "hero_image_url", "label": "URL image hero (fallback externe)",
+      "info": "Utilisé uniquement si aucune image n'est sélectionnée ci-dessus." },
+    { "type": "text",     "id": "hero_eyebrow",      "label": "Eyebrow",    "default": "Tapis de marche premium" },
+    { "type": "text",     "id": "hero_title_shiny", "label": "Titre animé (ligne unique)",
+      "default": "Chaque pas te rapproche du sommet" },
+    { "type": "text",     "id": "hero_subtitle",  "label": "Sous-titre",
+      "default": "Le tapis de marche qui transforme ton salon en terrain d'ascension." },
+    { "type": "text", "id": "hero_cta_1",     "label": "CTA principal",           "default": "Découvrir ONGO" },
+    { "type": "url",  "id": "hero_cta_1_url", "label": "URL CTA principal" },
+    { "type": "text", "id": "hero_cta_2",     "label": "CTA secondaire",          "default": "Voir les specs" },
+    { "type": "url",  "id": "hero_cta_2_url", "label": "URL CTA secondaire" },
+
+    { "type": "header", "content": "Section Le Rituel" },
+    { "type": "text",     "id": "ritual_eyebrow", "label": "Eyebrow", "default": "Le rituel" },
+    { "type": "textarea", "id": "ritual_title",   "label": "Titre",
+      "default": "UN GESTE BANAL.\nUNE AMBITION TOTALE." },
+    { "type": "textarea", "id": "ritual_intro",   "label": "Texte intro",
+      "default": "Marcher. Un geste si simple qu'on l'oublie. ONGO le réenchante — en terrain d'ascension quotidien." },
+
+    { "type": "header", "content": "Section Configurations" },
+    { "type": "text",     "id": "configs_eyebrow", "label": "Eyebrow", "default": "Configurations" },
+    { "type": "textarea", "id": "configs_title",   "label": "Titre",
+      "default": "3 MISES EN PLACE.\nUN SEUL OBJECTIF." },
+
+    { "type": "header", "content": "Section Galerie" },
+    { "type": "text",     "id": "gallery_eyebrow", "label": "Eyebrow", "default": "Univers" },
+    { "type": "textarea", "id": "gallery_title",   "label": "Titre",
+      "default": "L'ESTHÉTIQUE\nDE L'ALTITUDE" },
+
+    { "type": "header", "content": "Section Specs" },
+    { "type": "text",     "id": "specs_eyebrow", "label": "Eyebrow", "default": "Spécifications" },
+    { "type": "textarea", "id": "specs_title",   "label": "Titre",
+      "default": "CONSTRUIT POUR\nNE JAMAIS FLÉCHIR" },
+    { "type": "textarea", "id": "features_list", "label": "Features (une par ligne)",
+      "default": "Surface antidérapante haute densité\nMoteur brushless silencieux\nPliable en 3 secondes\nApp connectée iOS & Android\nMode marche 0,5 – 12 km/h\nMode run jusqu'à 20 km/h" },
+
+    { "type": "header", "content": "Section CTA / Inscription" },
+    { "type": "image_picker", "id": "cta_image",     "label": "Image fond CTA (médiathèque)" },
+    { "type": "url",          "id": "cta_image_url", "label": "URL image fond CTA (fallback)" },
+    { "type": "text",     "id": "cta_eyebrow", "label": "Eyebrow",   "default": "Précommande — Édition limitée" },
+    { "type": "textarea", "id": "cta_title",   "label": "Titre CTA",
+      "default": "L'ASCENSION\nCOMMENCE\nCHEZ TOI" },
+    { "type": "textarea", "id": "cta_desc",    "label": "Description",
+      "default": "Inscris-toi pour accéder en priorité à la précommande. Tarif fondateur, livraison France métropolitaine." },
+    { "type": "text", "id": "form_placeholder", "label": "Placeholder email",   "default": "ton@email.com" },
+    { "type": "text", "id": "form_cta",         "label": "Bouton formulaire",   "default": "S'inscrire" },
+    { "type": "text", "id": "form_error",        "label": "Message d'erreur",   "default": "Entre une adresse e-mail valide." },
+    { "type": "text", "id": "form_success",      "label": "Message de succès",  "default": "Tu es sur la liste. On te contacte bientôt." },
+    { "type": "text", "id": "reassurance_1",     "label": "Rassurance 1",       "default": "Livraison France métropolitaine" },
+    { "type": "text", "id": "reassurance_2",     "label": "Rassurance 2",       "default": "Précommande limitée" },
+
+    { "type": "header", "content": "Footer" },
+    { "type": "text", "id": "footer_tagline", "label": "Tagline",  "default": "Altitude · Performance · Discipline" },
+    { "type": "text", "id": "footer_made_in", "label": "Mention",  "default": "Made in France" },
+    { "type": "text", "id": "footer_link_1_label", "label": "Lien 1 label", "default": "Concept" },
+    { "type": "url",  "id": "footer_link_1_url",   "label": "Lien 1 URL" },
+    { "type": "text", "id": "footer_link_2_label", "label": "Lien 2 label", "default": "Configurations" },
+    { "type": "url",  "id": "footer_link_2_url",   "label": "Lien 2 URL" },
+    { "type": "text", "id": "footer_link_3_label", "label": "Lien 3 label", "default": "Galerie" },
+    { "type": "url",  "id": "footer_link_3_url",   "label": "Lien 3 URL" },
+    { "type": "text", "id": "footer_link_4_label", "label": "Lien 4 label", "default": "Contact" },
+    { "type": "url",  "id": "footer_link_4_url",   "label": "Lien 4 URL" }
+  ],
+
+  "blocks": [
+    {
+      "type": "pillar", "name": "Pilier (rituel)", "limit": 3,
+      "settings": [
+        { "type": "text",     "id": "icon",        "label": "Icône",        "default": "◈" },
+        { "type": "text",     "id": "title",       "label": "Titre",        "default": "Discipline" },
+        { "type": "textarea", "id": "description", "label": "Description",  "default": "Un rituel quotidien forge plus que le corps." }
+      ]
+    },
+    {
+      "type": "config_card", "name": "Config produit", "limit": 3,
+      "settings": [
+        { "type": "text",         "id": "number",      "label": "Numéro",     "default": "01" },
+        { "type": "text",         "id": "name",        "label": "Nom",        "default": "SOMMET" },
+        { "type": "text",         "id": "tagline",     "label": "Tagline",    "default": "L'essentiel, sans compromis" },
+        { "type": "textarea",     "id": "description", "label": "Description","default": "Configuration épurée pour ceux qui n'ont besoin que du silence et du mouvement." },
+        { "type": "text",         "id": "tags",        "label": "Tags (virgule)", "default": "Silencieux 38 dB, Pliable, 0–12 km/h" },
+        { "type": "image_picker", "id": "image",       "label": "Image (médiathèque)" },
+        { "type": "url",          "id": "image_url",   "label": "URL image (fallback)" },
+        { "type": "text",         "id": "link_label",  "label": "Label lien", "default": "En savoir plus" },
+        { "type": "url",          "id": "link_url",    "label": "URL lien" }
+      ]
+    },
+    {
+      "type": "gallery_image", "name": "Photo galerie", "limit": 5,
+      "settings": [
+        { "type": "image_picker", "id": "image",     "label": "Image (médiathèque)" },
+        { "type": "url",          "id": "image_url", "label": "URL image (fallback)" },
+        { "type": "text",         "id": "caption",   "label": "Légende", "default": "Panorama minéral" }
+      ]
+    },
+    {
+      "type": "stat", "name": "Chiffre clé", "limit": 4,
+      "settings": [
+        { "type": "text", "id": "value", "label": "Valeur", "default": "20" },
+        { "type": "text", "id": "unit",  "label": "Unité",  "default": "km/h" },
+        { "type": "text", "id": "label", "label": "Label",  "default": "Vitesse maximale" }
+      ]
+    }
+  ],
+
+  "presets": [
+    {
+      "name": "ONGO Homepage Altitude",
+      "blocks": [
+        { "type": "pillar", "settings": { "icon": "◈", "title": "Discipline", "description": "Un rituel quotidien forge plus que le corps. Il sculpte la volonté." } },
+        { "type": "pillar", "settings": { "icon": "◉", "title": "Altitude",   "description": "Chaque mètre parcouru chez toi est un pas de plus vers ta version supérieure." } },
+        { "type": "pillar", "settings": { "icon": "◫", "title": "Précision",  "description": "Matériaux industriels, finitions acier brossé. Construit pour durer." } },
+        { "type": "config_card", "settings": { "number": "01", "name": "SOMMET",     "tagline": "L'essentiel, sans compromis", "description": "Configuration épurée pour ceux qui n'ont besoin que du silence et du mouvement.", "tags": "Silencieux 38 dB, Pliable, 0–12 km/h",  "image_url": "https://images.unsplash.com/photo-1486325212027-8081e485255e?w=800&q=80&fit=crop", "link_label": "En savoir plus" } },
+        { "type": "config_card", "settings": { "number": "02", "name": "EXPÉDITION", "tagline": "Connecté. Tracké. Maîtrisé.",     "description": "Écran de pilotage intégré, app connectée, suivi de performance en temps réel.", "tags": "App connectée, 0–20 km/h, Écran HD", "image_url": "https://images.unsplash.com/photo-1518611012118-696072aa579a?w=800&q=80&fit=crop", "link_label": "En savoir plus" } },
+        { "type": "config_card", "settings": { "number": "03", "name": "AUBE",       "tagline": "L'immersion totale",              "description": "Éclairage ambiant, port audio, mode paysage. Méditation en mouvement.",          "tags": "Lumière ambiante, Mode méditation, Son spatial", "image_url": "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800&q=80&fit=crop", "link_label": "En savoir plus" } },
+        { "type": "gallery_image", "settings": { "image_url": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80&fit=crop", "caption": "Panorama montagneux minéral" } },
+        { "type": "gallery_image", "settings": { "image_url": "https://images.unsplash.com/photo-1558865869-c93f6f8482af?w=800&q=80&fit=crop",  "caption": "Texture béton brut" } },
+        { "type": "gallery_image", "settings": { "image_url": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&q=80&fit=crop", "caption": "Détail montagne enneigée" } },
+        { "type": "gallery_image", "settings": { "image_url": "https://images.unsplash.com/photo-1488972685288-c3fd157d7c7a?w=800&q=80&fit=crop", "caption": "Architecture brutaliste" } },
+        { "type": "gallery_image", "settings": { "image_url": "https://images.unsplash.com/photo-1473773508845-188df298d2d1?w=800&q=80&fit=crop", "caption": "Brume matinale" } },
+        { "type": "stat", "settings": { "value": "20",   "unit": "km/h", "label": "Vitesse maximale" } },
+        { "type": "stat", "settings": { "value": "38",   "unit": "dB",   "label": "Niveau sonore" } },
+        { "type": "stat", "settings": { "value": "120",  "unit": "kg",   "label": "Charge max" } },
+        { "type": "stat", "settings": { "value": "100%", "unit": "",     "label": "Finition acier brossé" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
